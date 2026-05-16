@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Akshaya Bank ATM</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <link rel="stylesheet" href="css/common.css">
+        <link rel="stylesheet" href="css/welcome.css">
+        <link rel="stylesheet" href="css/login.css">
+        <link rel="stylesheet" href="css/home.css">
+    </head>
+    <body>
+
+        <!-- Welcome Screen -->
+        <div id="welcome-page" class="box">
+            <i class="fa-solid fa-building-columns top-icon"></i>
+            <h1>Welcome to the Bank of Akshaya</h1>
+            <p>Log in to get started.</p>
+            <button class="btn" onclick="showLogin()"><i class="fa-solid fa-arrow-right-to-bracket"></i> Get Started</button>
+            <p id="atm-info" class="atm-info"></p>
+        </div>
+
+        <!-- Login Screen -->
+        <div id="login-page" class="box hide">
+            <i class="fa-solid fa-lock top-icon"></i>
+            <h1>Akshaya Bank</h1>
+            <p>Enter your account details to continue.</p>
+            <input type="text" id="acc-no" placeholder="Account Number" />
+            <input type="password" id="pin-input" placeholder="PIN" />
+            <button class="btn" onclick="validateUser()"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+            <div id="err-msg"></div>
+        </div>
+
+        <!-- Home Screen -->
+        <div id="home-page" class="box hide">
+            <button id="logout-btn" class="btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            <i class="fa-solid fa-circle-user user-pic"></i>
+            <p id="greet-name"></p>
+            <p id="acc-type"></p>
+            <div class="menu-btns">
+                <button class="btn" onclick="showWithdraw()"><i class="fa-solid fa-money-bill-wave"></i> Withdraw</button>
+                <button class="btn" onclick="showBalance()"><i class="fa-solid fa-wallet"></i> Balance</button>
+                <button class="btn" onclick="showDeposit()"><i class="fa-solid fa-piggy-bank"></i> Deposit</button>
+                <button class="btn" onclick="showChangePin()"><i class="fa-solid fa-key"></i> Change PIN</button>
+            </div>
+        </div>
+
+        <!-- Balance Screen -->
+        <div id="balance-page" class="box hide">
+            <i class="fa-solid fa-wallet top-icon"></i>
+            <h2>Account Balance</h2>
+            <p id="bal-amount" class="amount"></p>
+            <p id="bal-type" class="sub"></p>
+        </div>
+
+        <!-- Withdraw Screen -->
+        <div id="withdraw-page" class="box hide">
+            <button id="wd-back" class="back-btn" onclick="showHome()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <i class="fa-solid fa-money-bill-wave top-icon"></i>
+            <h2>Withdraw</h2>
+            <div id="wd-form">
+                <input type="number" id="wd-amount" placeholder="Enter amount" />
+                <button class="btn" onclick="withdraw()"><i class="fa-solid fa-check"></i> Withdraw</button>
+            </div>
+            <p id="wd-msg" class="msg"></p>
+        </div>
+
+        <!-- Deposit Screen -->
+        <div id="deposit-page" class="box hide">
+            <button id="dep-back" class="back-btn" onclick="showHome()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <i class="fa-solid fa-piggy-bank top-icon"></i>
+            <h2>Deposit</h2>
+            <div id="dep-form">
+                <input type="number" id="dep-amount" placeholder="Enter amount" />
+                <button class="btn" onclick="deposit()"><i class="fa-solid fa-check"></i> Deposit</button>
+            </div>
+            <p id="dep-msg" class="msg"></p>
+        </div>
+
+        <!-- Change PIN Screen -->
+        <div id="changepin-page" class="box hide">
+            <button id="pin-back" class="back-btn" onclick="showHome()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <i class="fa-solid fa-key top-icon"></i>
+            <h2>Change PIN</h2>
+            <div id="pin-form">
+                <input type="password" id="old-pin" placeholder="Current PIN" />
+                <input type="password" id="new-pin" placeholder="New PIN" />
+                <button class="btn" onclick="changePin()"><i class="fa-solid fa-check"></i> Update PIN</button>
+            </div>
+            <p id="pin-msg" class="msg"></p>
+        </div>
+
+        <script src="js/models.js"></script>
+        <script src="js/app.js"></script>
+    </body>
+</html>
